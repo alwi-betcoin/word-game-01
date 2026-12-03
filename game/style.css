@@ -1,0 +1,194 @@
+/* STAIRWORD — paper & ink theme. Fixed 1280x800 stage, no scrolling. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Segoe UI", Verdana, sans-serif;
+  background: #e9e0cb;
+  color: #263238;
+  overflow: hidden;
+}
+#app {
+  width: 1280px; height: 800px; margin: 0 auto;
+  background: #f7f1e3;
+  background-image: radial-gradient(#e5dcc3 1px, transparent 1px);
+  background-size: 22px 22px;
+  padding: 14px 26px 12px;
+  display: flex; flex-direction: column;
+  box-shadow: 0 0 40px rgba(38, 50, 56, .25);
+}
+#topbar {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  border-bottom: 3px double #263238; padding-bottom: 8px;
+}
+.brand h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 40px; letter-spacing: 6px; line-height: 1;
+}
+.brand .tagline {
+  font-family: Georgia, serif; font-style: italic;
+  font-size: 16px; color: #6d5c2e; margin-top: 3px;
+}
+#hud { display: flex; gap: 10px; }
+.hud-cell {
+  background: #fffdf6; border: 2px solid #263238; border-radius: 8px;
+  padding: 5px 14px; text-align: center; min-width: 104px;
+  box-shadow: 2px 2px 0 #263238;
+}
+.hud-cell .hud-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #6d5c2e;
+}
+.hud-cell .hud-value { font-size: 24px; font-weight: 800; line-height: 1.1; }
+.status {
+  min-height: 24px; text-align: center; padding-top: 6px;
+  font-family: Georgia, serif; font-size: 17px; font-weight: 700;
+  color: #8a6414;
+}
+#layout { flex: 1; display: flex; gap: 22px; min-height: 0; }
+#play-area {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: space-between;
+}
+/* --- board & tiles --- */
+#board { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+.row { display: flex; gap: 6px; justify-content: center; }
+.tile {
+  width: 52px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 800; text-transform: uppercase;
+  background: #fffdf6; color: #263238;
+  border: 2px solid #b9ac8d; border-radius: 8px;
+}
+.tile.filled { border-color: #263238; animation: pop .12s ease; }
+.tile.locked {
+  background: #d9a441; border-color: #8a6414; color: #fff8e6;
+  box-shadow: inset 0 0 0 2px #fff3cf;
+}
+.tile.right { background: #3e8853; border-color: #2c633c; color: #fff; }
+.tile.near { background: #e0a526; border-color: #a97a12; color: #fff; }
+.tile.miss { background: #9aa0a6; border-color: #767c82; color: #fff; }
+.row.revealed .tile { animation: flip .45s ease both; }
+.row.revealed .tile:nth-child(2) { animation-delay: .06s; }
+.row.revealed .tile:nth-child(3) { animation-delay: .12s; }
+.row.revealed .tile:nth-child(4) { animation-delay: .18s; }
+.row.revealed .tile:nth-child(5) { animation-delay: .24s; }
+.row.revealed .tile:nth-child(6) { animation-delay: .30s; }
+.row.revealed .tile:nth-child(7) { animation-delay: .36s; }
+.row.shake { animation: shake .4s ease; }
+@keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes flip { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-9px); } 40% { transform: translateX(9px); }
+  60% { transform: translateX(-6px); } 80% { transform: translateX(6px); }
+}
+/* --- keyboard --- */
+#keyboard { display: flex; flex-direction: column; gap: 6px; align-items: center; padding-bottom: 2px; }
+.kb-row { display: flex; gap: 6px; }
+.key {
+  min-width: 46px; height: 50px; padding: 0 6px;
+  font-family: inherit; font-size: 17px; font-weight: 700;
+  background: #fffdf6; color: #263238;
+  border: 2px solid #263238; border-radius: 8px;
+  box-shadow: 0 2px 0 #263238; cursor: pointer;
+}
+.key:hover { background: #f1e7cd; }
+.key:active { transform: translateY(2px); box-shadow: none; }
+.key.wide { min-width: 76px; font-size: 13px; letter-spacing: 1px; }
+.key.right { background: #3e8853; border-color: #2c633c; color: #fff; box-shadow: 0 2px 0 #2c633c; }
+.key.near { background: #e0a526; border-color: #a97a12; color: #fff; box-shadow: 0 2px 0 #a97a12; }
+.key.miss { background: #9aa0a6; border-color: #767c82; color: #fff; box-shadow: 0 2px 0 #767c82; }
+/* --- stairs panel --- */
+#stairs-panel {
+  width: 300px; flex: none;
+  background: #fffdf6; border: 2px solid #263238; border-radius: 12px;
+  box-shadow: 3px 3px 0 #263238;
+  padding: 14px 16px; display: flex; flex-direction: column;
+}
+#stairs-panel h2 {
+  font-family: Georgia, serif; font-size: 21px; letter-spacing: 2px;
+  border-bottom: 2px solid #d9a441; padding-bottom: 6px; margin-bottom: 10px;
+}
+#stairs { display: flex; flex-direction: column-reverse; gap: 8px; }
+.step {
+  border: 2px solid #b9ac8d; border-radius: 8px; padding: 8px 12px;
+  background: #f7f1e3; opacity: .55;
+}
+.step .step-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #6d5c2e;
+}
+.step .step-word {
+  font-family: Georgia, serif; font-size: 25px; font-weight: 700;
+  letter-spacing: 4px; min-height: 30px;
+}
+.step .step-word .dots { color: #b9ac8d; }
+.step.done { opacity: 1; border-color: #3e8853; background: #e9f4ec; }
+.step.done .step-check { color: #3e8853; font-size: 17px; }
+.step.active {
+  opacity: 1; border-color: #d9a441; background: #fdf3d8;
+  box-shadow: 0 0 0 2px #d9a441, 3px 3px 0 rgba(38, 50, 56, .35);
+}
+.step.failed { opacity: 1; border-color: #b0483e; background: #f9e9e7; }
+.legend { margin-top: auto; padding-top: 12px; font-size: 13px; }
+.legend p { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+.chip {
+  width: 16px; height: 16px; border-radius: 4px; flex: none;
+  border: 2px solid #767c82; background: #9aa0a6;
+}
+.chip.right { background: #3e8853; border-color: #2c633c; }
+.chip.near { background: #e0a526; border-color: #a97a12; }
+.chip.locked { background: #d9a441; border-color: #8a6414; }
+/* --- overlays: start & end screens --- */
+#overlay:empty { display: none; }
+#overlay {
+  position: fixed; inset: 0; z-index: 10;
+  background: rgba(38, 50, 56, .45);
+  display: flex; align-items: center; justify-content: center;
+}
+.card {
+  width: 620px; max-height: 760px; overflow: hidden;
+  background: #f7f1e3; border: 3px solid #263238; border-radius: 14px;
+  box-shadow: 6px 6px 0 #263238; padding: 26px 34px 24px;
+  text-align: center;
+}
+.card h1 {
+  font-family: Georgia, serif; font-size: 46px; letter-spacing: 7px;
+}
+.card h2 { font-family: Georgia, serif; font-size: 34px; letter-spacing: 3px; }
+.card .tagline {
+  font-family: Georgia, serif; font-style: italic;
+  font-size: 18px; color: #6d5c2e; margin-top: 4px;
+}
+.howto {
+  text-align: left; margin: 16px auto 4px; max-width: 520px;
+  background: #fffdf6; border: 2px solid #263238; border-radius: 10px;
+  padding: 12px 18px 10px;
+}
+.howto h3 {
+  font-size: 12px; letter-spacing: 3px; color: #6d5c2e; margin-bottom: 6px;
+}
+.howto li { margin: 0 0 6px 18px; font-size: 14.5px; line-height: 1.35; }
+.howto .gold { color: #8a6414; font-weight: 800; }
+.mini-stairs { display: flex; gap: 5px; justify-content: center; margin: 14px 0 2px; }
+.mini-stairs .tile { width: 40px; height: 40px; font-size: 22px; }
+.big-btn {
+  margin-top: 16px; padding: 13px 38px;
+  font-family: Georgia, serif; font-size: 20px; font-weight: 700;
+  letter-spacing: 2px; cursor: pointer;
+  background: #d9a441; color: #263238;
+  border: 3px solid #263238; border-radius: 10px;
+  box-shadow: 0 4px 0 #263238;
+}
+.big-btn:hover { background: #e5b45c; }
+.big-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #263238; }
+.end-score { font-size: 58px; font-weight: 800; line-height: 1.05; }
+.end-score-label { font-size: 11px; font-weight: 700; letter-spacing: 3px; color: #6d5c2e; }
+.solved-list { list-style: none; margin: 12px auto 0; max-width: 430px; text-align: left; }
+.solved-list li {
+  display: flex; justify-content: space-between;
+  font-family: Georgia, serif; font-size: 19px; letter-spacing: 3px;
+  border-bottom: 1px dashed #b9ac8d; padding: 4px 2px;
+}
+.solved-list .tries { font-family: inherit; font-size: 13px; letter-spacing: 0; color: #6d5c2e; }
+.failed-word { margin-top: 12px; font-size: 17px; }
+.failed-word strong { color: #b0483e; letter-spacing: 3px; }

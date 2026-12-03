@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAIRWORD — Climb the Word Stairs</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <h1>STAIRWORD</h1>
+      <p class="tagline">Climb the Word Stairs</p>
+    </div>
+    <div id="hud" aria-label="Score board"></div>
+  </header>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <main id="layout">
+    <section id="play-area">
+      <div id="board" aria-label="Guess board"></div>
+      <div id="keyboard" aria-label="On-screen keyboard"></div>
+    </section>
+    <aside id="stairs-panel">
+      <h2>The Stairs</h2>
+      <div id="stairs"></div>
+      <div class="legend">
+        <p><span class="chip right"></span> right place</p>
+        <p><span class="chip near"></span> wrong place</p>
+        <p><span class="chip miss"></span> not in word</p>
+        <p><span class="chip locked"></span> carried letter — locked</p>
+      </div>
+    </aside>
+  </main>
+</div>
+<div id="overlay"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
